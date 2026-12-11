@@ -1,0 +1,33 @@
+name: Support & Setup Question
+description: Ask for help configuring CapLedger, AI Readiness & Contradiction Guard for Rovo, or CRA-Clock.
+title: "[Support] "
+labels: ["support"]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which MeridianForge App?
+      options:
+        - CapLedger (Jira Cloud)
+        - AI Readiness & Contradiction Guard for Rovo (Confluence Cloud)
+        - CRA-Clock (Jira Cloud)
+        - Free Web Calculators / General Inquiry
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: How can we help?
+      description: Please do NOT include passwords, API tokens, or confidential customer data.
+      placeholder: Describe your question, accounting/CRA workflow goal, or setup step...
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Approximate Atlassian User Tier
+      options:
+        - 1-10 users (Free Tier)
+        - 11-100 users
+        - 101-500 users
+        - 500+ users

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>60-Second Getting Started &amp; Testing Guide — MeridianForge Labs</title>
+  <meta name="description" content="Step-by-step 60-second setup and evaluation guide for CapLedger (Jira CapEx), AI Readiness &amp; Contradiction Guard for Rovo (Confluence), and CRA-Clock (EU CRA Article 14 &amp; SBOM) including copy-paste sample test data." />
+  <link rel="canonical" href="https://meridianforge-labs.github.io/getting-started.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="60-Second Getting Started &amp; Testing Guide — MeridianForge Labs" />
+  <meta property="og:description" content="Install, evaluate, and test CapLedger, AI Readiness &amp; Contradiction Guard for Rovo, and CRA-Clock in 60 seconds with zero external egress." />
+  <meta property="og:url" content="https://meridianforge-labs.github.io/getting-started.html" />
+  <meta property="og:image" content="https://meridianforge-labs.github.io/assets/meridianforge-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('mf-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">MF</span>
+        <span>MeridianForge Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Apps</a>
+        <a href="getting-started.html" class="active">Getting Started</a>
+        <a href="security.html">Trust &amp; Security</a>
+        <a href="calculators.html">Free Calculators</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero hero-compact">
+    <div class="container">
+      <div class="hero-eyebrow">Zero-Config Setup &bull; Evaluator &amp; Reviewer Guide</div>
+      <h1>60-Second Getting Started &amp; Testing Guide</h1>
+      <p class="lead">
+        All three MeridianForge apps run 100% natively on Atlassian Forge (<code>nodejs22.x</code>) with zero external servers,
+        zero API keys required, and instant zero-config previews on first open.
+      </p>
+      <div class="hero-actions">
+        <a href="#capledger-guide" class="btn btn-primary">1. CapLedger (Jira)</a>
+        <a href="#rovo-guide" class="btn btn-outline-light">2. Rovo Guard (Confluence)</a>
+        <a href="#craclock-guide" class="btn btn-outline-light">3. CRA-Clock (Jira)</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- 1. CAPLEDGER -->
+    <section class="section" id="capledger-guide">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill pill-primary">Jira Cloud &bull; App #1</span>
+          <h2>1. CapLedger — Software CapEx &amp; ASU 2025-06 Ledger</h2>
+          <p>Zero-timesheet R&amp;D capitalization and immutable SHA-256 monthly close snapshots directly inside Jira Cloud.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Where to Open It</h3>
+            <ul class="feature-list">
+              <li><strong>Project FinOps Hub:</strong> Open any Jira project &rarr; left sidebar &rarr; <strong>CapLedger FinOps</strong>.</li>
+              <li><strong>Issue Panel:</strong> Open any Jira Story, Task, or Bug &rarr; click <strong>CapLedger CapEx Classification</strong> to inspect the exact GAAP bucket, effort calculation, Epic gate status, and audit rationale.</li>
+              <li><strong>Admin Policy &amp; Role Bands:</strong> Jira Settings &rarr; Apps &rarr; <strong>CapLedger Policy &amp; Rate Bands</strong> to switch between <code>FASB_ASU_2025_06</code>, <code>ASC_350_40</code>, and <code>IFRS_IAS_38</code> or customize blended role rates.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>60-Second Evaluation Walkthrough</h3>
+            <ol style="padding-left:1.25rem;line-height:1.7;">
+              <li>Open <strong>CapLedger FinOps</strong> on any Jira project with at least 1 Epic and 2–3 issues (e.g., 1 Story + 1 Bug).</li>
+              <li>Review the instant <strong>Live Classification</strong> and <strong>Epic Gates</strong> tabs (works immediately with zero setup using FASB ASU 2025-06 defaults).</li>
+              <li><em>Optional gate test:</em> Add label <code>asu-uncertainty-unresolved</code> or <code>preliminary</code> to an Epic and refresh to see child stories automatically reclassify to OpEx.</li>
+              <li>Switch to <strong>Period Close &amp; CFO Export</strong> &rarr; click <strong>Seal &amp; Lock Period</strong> to create a SHA-256 chained snapshot, then click <strong>Export Bundle</strong> for formula-safe RFC-4180 CSV + Big-4 Markdown evidence.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ROVOHYGIENE -->
+    <section class="section section-alt" id="rovo-guide">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill pill-primary">Confluence Cloud &bull; App #2</span>
+          <h2>2. AI Readiness &amp; Contradiction Guard for Rovo</h2>
+          <p>Zero-egress 64-bit SimHash cross-space policy contradiction detection, 0–100 AI-readiness scoring, 1-click <code>rovo-exclude</code> quarantine, and native Rovo Trust Verifier agent.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Where to Open It</h3>
+            <ul class="feature-list">
+              <li><strong>Space Governance Dashboard:</strong> Open any Confluence Space &rarr; left sidebar &rarr; <strong>RovoHygiene AI-Readiness</strong>.</li>
+              <li><strong>Global Governance Hub:</strong> Confluence top Apps menu &rarr; <strong>RovoHygiene Governance Hub</strong>.</li>
+              <li><strong>Content Byline Badge:</strong> Open any Confluence page &rarr; click <strong>Rovo Trust Status</strong> right beneath the page title.</li>
+              <li><strong>Native Rovo Agent:</strong> Open Atlassian Rovo Chat (on Rovo-enabled sites) &rarr; select <strong>RovoHygiene Trust Verifier</strong> to verify cited page IDs.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>60-Second Contradiction Test</h3>
+            <ol style="padding-left:1.25rem;line-height:1.7;">
+              <li>Create two sample Confluence pages (in two different spaces or the same space):
+                <ul class="feature-list" style="margin-top:0.35rem;">
+                  <li><strong>Page 1 (Title:</strong> <code>Employee PTO Policy 2023</code><strong>):</strong> <em>&ldquo;Full-time employees receive 15 days PTO annually with manager approval. Unused PTO carries over up to 5 days.&rdquo;</em></li>
+                  <li><strong>Page 2 (Title:</strong> <code>Employee PTO Policy 2026</code><strong>):</strong> <em>&ldquo;Full-time employees receive 20 days PTO annually with manager approval. Unused PTO carries over up to 5 days.&rdquo;</em></li>
+                </ul>
+              </li>
+              <li>Open <strong>RovoHygiene AI-Readiness</strong> &rarr; click <strong>Run 60-Second Scan</strong>.</li>
+              <li>View the detected <strong>CRITICAL</strong> contradiction (<code>15 days PTO [2023]</code> vs <code>20 days PTO [2026]</code>) and preventable <code>$0.01/credit</code> risk estimate.</li>
+              <li>Click <strong>Quarantine Stale</strong> (applies <code>rovo-exclude</code> + seals SHA-256 audit chain) and click <strong>Verify SHA-256 Chain</strong> or <strong>Export Safe CSV</strong>.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CRA-CLOCK -->
+    <section class="section" id="craclock-guide">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill pill-primary">Jira Cloud &bull; App #3</span>
+          <h2>3. CRA-Clock — EU CRA Article 14 SLA &amp; SBOM Tracker</h2>
+          <p>Mandatory EU Cyber Resilience Act (Regulation 2024/2847) 24h/72h/14d/1m UTC countdown clocks, CycloneDX/SPDX SBOM impact matching, CSAF 2.0 export, and 10-year SHA-256 Article 13 vault.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Where to Open It</h3>
+            <ul class="feature-list">
+              <li><strong>Compliance Command Center:</strong> Open any Jira project &rarr; left sidebar &rarr; <strong>CRA-Clock Compliance Center</strong>.</li>
+              <li><strong>Issue Panel Countdown:</strong> Open any Jira security issue &rarr; click <strong>CRA Article 14 SLA Clock</strong> to start 24h/72h UTC timers, log ENISA SRP receipts, generate drafts, or seal CSAF 2.0 packs.</li>
+            </ul>
+            <h3 style="margin-top:1.25rem;">60-Second Walkthrough</h3>
+            <ol style="padding-left:1.25rem;line-height:1.7;">
+              <li>Open <strong>CRA-Clock Compliance Center</strong> &rarr; switch to <strong>SBOM Impact Explorer</strong>.</li>
+              <li>Enter Product Name <code>Industrial Gateway OS</code>, Version <code>4.2.1</code>, paste the sample CycloneDX 1.6 JSON on the right, and click <strong>Parse &amp; Index SBOM in Forge KVS</strong>.</li>
+              <li>Query Component <code>pkg:maven/org.apache.logging.log4j/log4j-core</code> with SemVer Range <code>&gt;=2.0.0 &lt;2.17.1</code> to see instant shipped-EU impact matching.</li>
+              <li>Switch to <strong>Article 14 SLA Register</strong> &rarr; register an incident on any Jira key &rarr; click <strong>ENISA Draft</strong> and <strong>Seal CSAF Pack</strong> &rarr; click <strong>Verify 10-Year SHA-256 Chain</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+              <h3 style="margin:0;">Copy-Paste Sample CycloneDX 1.6 SBOM</h3>
+              <button type="button" class="btn btn-primary" id="copySbomBtn" style="padding:0.45rem 0.9rem;font-size:0.85rem;">Copy Sample JSON</button>
+            </div>
+            <pre id="sampleSbomJson" style="background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:10px;overflow-x:auto;font-size:0.8rem;line-height:1.5;margin:0;">{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "name": "industrial-gateway-os",
+      "version": "4.2.1",
+      "purl": "pkg:generic/meridianforge/industrial-gateway-os@4.2.1"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "log4j-core",
+      "version": "2.14.1",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1"
+    },
+    {
+      "type": "library",
+      "name": "openssl",
+      "version": "3.0.7",
+      "purl": "pkg:generic/openssl/openssl@3.0.7"
+    }
+  ]
+}</pre>
+            <p class="form-hint" id="copySbomStatus" aria-live="polite" style="margin-top:0.5rem;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="callout callout-success">
+          <strong>Need Help or Found an Issue?</strong> Open a support ticket directly in our
+          <a href="https://github.com/meridianforge-labs/meridianforge-labs.github.io/issues/new/choose">MeridianForge Support Portal</a>
+          or report security advisories privately via
+          <a href="https://github.com/meridianforge-labs/meridianforge-labs.github.io/security/advisories/new">GitHub Private Vulnerability Reporting</a>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>MeridianForge Labs</strong> &mdash; Zero-Egress Atlassian Forge Apps.<br />
+        <span>Support Portal: <a href="https://github.com/meridianforge-labs/meridianforge-labs.github.io/issues">GitHub Support Tracker</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Apps</a>
+        <a href="security.html">Trust Pack</a>
+        <a href="calculators.html">Calculators</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function syncLabel() {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      }
+      syncLabel();
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('mf-theme', next);
+        syncLabel();
+      });
+
+      var copyBtn = document.getElementById('copySbomBtn');
+      var sbomEl = document.getElementById('sampleSbomJson');
+      var statusEl = document.getElementById('copySbomStatus');
+      copyBtn.addEventListener('click', function () {
+        var text = sbomEl.textContent || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            statusEl.textContent = 'Copied sample CycloneDX 1.6 SBOM JSON to clipboard.';
+          });
+        } else {
+          statusEl.textContent = 'Select and copy the JSON block above.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

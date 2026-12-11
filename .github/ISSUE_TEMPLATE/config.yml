@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private Security Vulnerability Report
+    url: https://github.com/meridianforge-labs/meridianforge-labs.github.io/security/advisories/new
+    about: Report security issues privately (24h acknowledgment SLA).
+  - name: Trust & Security Documentation
+    url: https://meridianforge-labs.github.io/security.html
+    about: Self-serve Fortune 500 InfoSec questionnaire, data residency & zero-egress spec.
+  - name: 60-Second Getting Started Guide
+    url: https://meridianforge-labs.github.io/getting-started.html
+    about: Step-by-step setup and sample test payloads for all 3 apps.
