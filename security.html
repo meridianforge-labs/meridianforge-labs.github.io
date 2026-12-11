@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security &amp; Trust Pack — MeridianForge Labs (Runs on Atlassian)</title>
+  <meta name="description" content="Zero-egress Runs on Atlassian security architecture, Atlassian-managed encryption, data residency, GDPR DPA summary, and SHA-256 immutable audit logs." />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('mf-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">MF</span>
+        <span>MeridianForge Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Apps</a>
+        <a href="security.html" class="active">Trust &amp; Security</a>
+        <a href="calculators.html">Free Calculators</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero hero-compact">
+    <div class="container">
+      <div class="hero-eyebrow">Enterprise Trust &amp; Security Pack</div>
+      <h1>Zero-Egress &ldquo;Runs on Atlassian&rdquo; Architecture</h1>
+      <p class="lead">
+        Self-serve InfoSec documentation for <strong>CapLedger</strong>, <strong>RovoHygiene</strong>, and <strong>CRA-Clock</strong>.
+        No external servers, no third-party data processors, and CI-verified zero outbound network egress.
+      </p>
+      <div class="badge-row">
+        <span class="pill pill-dark">No External Egress</span>
+        <span class="pill pill-dark">Node.js 22 Forge Sandbox</span>
+        <span class="pill pill-dark">AES-256 + TLS 1.3 (Atlassian)</span>
+        <span class="pill pill-dark">SHA-256 Hash-Chained Logs</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>1. Zero-Egress System Architecture</h2>
+          <p>All compute and persistence execute strictly inside Atlassian&rsquo;s managed Forge Cloud infrastructure. Outbound network egress is structurally disabled at the manifest level.</p>
+        </div>
+
+        <div class="diagram-box" role="img" aria-label="Zero-Egress Runs on Atlassian Architecture Diagram">
+          <svg viewBox="0 0 920 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="max-width:920px;display:block;margin:0 auto;">
+            <rect x="16" y="20" width="620" height="220" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+            <text x="36" y="48" fill="#7dd3fc" font-family="sans-serif" font-size="13" font-weight="700">ATLASSIAN CLOUD TENANT BOUNDARY (CUSTOMER REALM)</text>
+
+            <rect x="36" y="72" width="170" height="140" rx="10" fill="#1e293b" stroke="#475569" />
+            <text x="121" y="108" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="700">Jira &amp; Confluence</text>
+            <text x="121" y="130" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="12">Custom UI &amp; UI Kit</text>
+            <text x="121" y="150" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="12">Atlassian Identity</text>
+            <text x="121" y="170" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="12">OAuth / Scopes</text>
+
+            <line x1="206" y1="142" x2="246" y2="142" stroke="#38bdf8" stroke-width="2.5" />
+            <polygon points="246,142 238,137 238,147" fill="#38bdf8" />
+
+            <rect x="248" y="72" width="184" height="140" rx="10" fill="#1e293b" stroke="#3b82f6" />
+            <text x="340" y="104" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="700">Forge Sandbox</text>
+            <text x="340" y="126" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="12">Runtime: nodejs22.x</text>
+            <text x="340" y="146" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="12">asUser() / asApp() APIs</text>
+            <text x="340" y="166" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="12">SHA-256 Sealing</text>
+            <text x="340" y="186" text-anchor="middle" fill="#10b981" font-family="sans-serif" font-size="11" font-weight="700">0 External Fetch Calls</text>
+
+            <line x1="432" y1="142" x2="472" y2="142" stroke="#38bdf8" stroke-width="2.5" />
+            <polygon points="472,142 464,137 464,147" fill="#38bdf8" />
+
+            <rect x="474" y="72" width="142" height="140" rx="10" fill="#1e293b" stroke="#10b981" />
+            <text x="545" y="108" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="700">Forge Storage</text>
+            <text x="545" y="130" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="12">Tenant-Isolated KV</text>
+            <text x="545" y="150" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="12">AES-256 at Rest</text>
+            <text x="545" y="170" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="12">Realm Pinning</text>
+
+            <line x1="636" y1="142" x2="684" y2="142" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5,5" />
+            <text x="660" y="132" text-anchor="middle" fill="#f87171" font-family="sans-serif" font-size="16" font-weight="700">&#10005;</text>
+
+            <rect x="686" y="72" width="214" height="140" rx="10" fill="#18181b" stroke="#ef4444" stroke-dasharray="6,4" />
+            <text x="793" y="112" text-anchor="middle" fill="#fca5a5" font-family="sans-serif" font-size="13" font-weight="700">NO VENDOR SERVERS</text>
+            <text x="793" y="136" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="12">No external APIs or DBs</text>
+            <text x="793" y="156" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="12">No analytics / telemetry</text>
+            <text x="793" y="176" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="12">No third-party AI egress</text>
+          </svg>
+        </div>
+
+        <div class="callout callout-success">
+          <strong>CI-Enforced Guarantee:</strong> Every pull request and release runs <code>scripts/verify-compliance.mjs</code>, which asserts that <code>manifest.yml</code> for all three apps contains zero <code>permissions.external</code> or <code>fetch</code> declarations and zero outbound URLs in resolver code.
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>2. Encryption, Data Residency &amp; GDPR DPA Summary</h2>
+          <p>Because MeridianForge apps store and process data exclusively within Atlassian Forge, your organization inherits Atlassian&rsquo;s enterprise compliance posture automatically.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Encryption in Transit &amp; at Rest</h3>
+            <p>All internal Jira/Confluence API calls and Forge Storage reads/writes are encrypted in transit via TLS 1.2+/1.3 and encrypted at rest using AES-256 managed by Atlassian.</p>
+          </div>
+          <div class="card">
+            <h3>Data Residency</h3>
+            <p>All app data stored in Atlassian Forge Storage automatically inherits your Atlassian Cloud site&rsquo;s pinned data residency realm (US, EU, AU, DE, etc.) with zero vendor configuration.</p>
+          </div>
+          <div class="card">
+            <h3>GDPR &amp; Sub-Processor Summary</h3>
+            <p>MeridianForge Labs uses <strong>zero external sub-processors</strong>. Only Atlassian Cloud processes data. Apps store minimal metadata (Atlassian <code>accountId</code>, issue keys, and period seals—no raw emails or passwords).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="audit-chain">
+      <div class="container">
+        <div class="section-head">
+          <h2>3. SHA-256 Immutable Audit Logs</h2>
+          <p>Financial capitalization close packages (<code>CapLedger</code>) and regulatory vulnerability timelines (<code>CRA-Clock</code>) require tamper-evident auditability.</p>
+        </div>
+        <div class="card">
+          <h3>Cryptographic Hash-Chaining Specification</h3>
+          <p>
+            Every sealed snapshot in <code>@meridianforge/core</code> (<code>evidenceLedger.ts</code>) performs deterministic canonical JSON serialization (sorted keys, normalized numbers) and computes two SHA-256 digests:
+          </p>
+          <ul class="feature-list">
+            <li><code>payloadHash = SHA-256(canonicalJson(payload))</code></li>
+            <li><code>chainHash = SHA-256(previousHash | periodKey | sealedAtUtc | sealedByAccountId | payloadHash)</code></li>
+            <li><code>snapshotId = SNAP-{periodKey}-{chainHash[0..10]}</code></li>
+          </ul>
+          <p>
+            Any post-close modification to issue totals, timestamps, or actor IDs invalidates <code>verifyEvidenceChain()</code> immediately, giving SOX, GAAP, and EU CRA auditors cryptographic verification of historical records.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>4. Fortune 500 InfoSec Self-Serve Questionnaire</h2>
+          <p>Copy these verified responses directly into your internal vendor risk assessment (SIG / CAIQ / VSA).</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Security Domain</th>
+                <th>InfoSec Question</th>
+                <th>MeridianForge Verified Answer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Hosting &amp; Runtime</strong></td>
+                <td>Where is the application hosted and executed?</td>
+                <td>100% hosted on Atlassian Forge Cloud (<code>nodejs22.x</code> sandbox). MeridianForge Labs operates zero external application servers or databases.</td>
+              </tr>
+              <tr>
+                <td><strong>Network Egress</strong></td>
+                <td>Does the app transmit customer data to vendor or third-party endpoints?</td>
+                <td>No. Zero external network egress (no <code>permissions.external.fetch</code> in any <code>manifest.yml</code>; eligible for Atlassian&rsquo;s &ldquo;Runs on Atlassian&rdquo; badge).</td>
+              </tr>
+              <tr>
+                <td><strong>Authentication</strong></td>
+                <td>How are users authenticated and authorized?</td>
+                <td>Delegated exclusively to Atlassian Cloud SSO/session context via Forge <code>asUser()</code> / <code>asApp()</code> and Jira/Confluence RBAC permissions.</td>
+              </tr>
+              <tr>
+                <td><strong>Data Deletion</strong></td>
+                <td>What happens to app data upon uninstall?</td>
+                <td>All Forge Storage data is tenant-isolated and automatically purged by Atlassian upon app uninstallation per Atlassian&rsquo;s platform retention policy.</td>
+              </tr>
+              <tr>
+                <td><strong>Dependency Security</strong></td>
+                <td>How are open-source vulnerabilities and licenses monitored?</td>
+                <td>Automated weekly GitHub Actions Security Watchdog + CI compliance gate blocking copyleft licenses (GPL/AGPL/LGPL/SSPL) and auditing <code>@forge/*</code> packages.</td>
+              </tr>
+              <tr>
+                <td><strong>Vulnerability Contact</strong></td>
+                <td>How do we report a security concern?</td>
+                <td>Submit a private advisory via <a href="https://github.com/meridianforge-labs/meridianforge-labs.github.io/security/advisories/new">GitHub Private Vulnerability Reporting</a> (24-hour acknowledgment SLA).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>MeridianForge Labs</strong> &mdash; Trust &amp; Security Pack.<br />
+        <span>Security Contact: <a href="https://github.com/meridianforge-labs/meridianforge-labs.github.io/security/advisories/new">Private Security Advisories</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Apps</a>
+        <a href="calculators.html">Calculators</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function syncLabel() {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      }
+      syncLabel();
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('mf-theme', next);
+        syncLabel();
+      });
+    })();
+  </script>
+</body>
+</html>

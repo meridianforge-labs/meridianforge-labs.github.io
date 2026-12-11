@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — MeridianForge Labs</title>
+  <meta name="description" content="GDPR-ready Privacy Policy for MeridianForge Labs Atlassian Forge apps (CapLedger, RovoHygiene, CRA-Clock) with zero external PII retention." />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('mf-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">MF</span>
+        <span>MeridianForge Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Apps</a>
+        <a href="security.html">Trust &amp; Security</a>
+        <a href="calculators.html">Free Calculators</a>
+        <a href="privacy.html" class="active">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero hero-compact">
+    <div class="container">
+      <div class="hero-eyebrow">Legal &amp; Compliance</div>
+      <h1>Privacy Policy</h1>
+      <p class="lead">Effective Date: December 2026 &bull; Applies to CapLedger, RovoHygiene, and CRA-Clock for Atlassian Cloud.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container prose">
+      <div class="callout callout-success">
+        <strong>Zero External PII Retention:</strong> MeridianForge Labs does not operate external databases, telemetry collectors, or tracking pixels. All app data remains exclusively inside your Atlassian Cloud Forge tenant.
+      </div>
+
+      <h2>1. Data Controller &amp; Scope</h2>
+      <p>
+        This Privacy Policy explains how MeridianForge Labs (&ldquo;MeridianForge&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) handles data processed by our Atlassian Forge applications:
+        <strong>CapLedger</strong>, <strong>RovoHygiene</strong>, and <strong>CRA-Clock</strong> (collectively, the &ldquo;Apps&rdquo;), as well as this static documentation portal.
+      </p>
+
+      <h2>2. Data Processed Inside Atlassian Forge</h2>
+      <p>
+        All Apps execute natively inside Atlassian&rsquo;s Forge serverless platform with zero external network egress. Within your Atlassian Cloud tenant, the Apps may access and store in tenant-isolated Forge Storage:
+      </p>
+      <ul>
+        <li><strong>Atlassian Account Identifiers:</strong> Opaque Atlassian <code>accountId</code> strings used to attribute sealed financial snapshots, hygiene reviews, or CRA incident SLA actions. The Apps do not store user passwords, personal email addresses, or HR payroll records externally.</li>
+        <li><strong>Work Item &amp; Content Metadata:</strong> Jira issue keys, issue types, statuses, timestamps, labels, and Confluence page metadata/permission flags required to compute capitalization classifications, AI hygiene scores, or regulatory countdowns.</li>
+        <li><strong>Configuration &amp; Audit Records:</strong> Organization-configured capitalization policies, period close records, and SHA-256 hash-chained evidence snapshots.</li>
+      </ul>
+
+      <h2>3. Zero External Storage &amp; Zero Sub-Processors</h2>
+      <p>
+        The Apps do not transmit, mirror, or store customer content or personal data on any MeridianForge-operated or third-party server outside Atlassian Cloud.
+        Accordingly, MeridianForge Labs maintains <strong>zero external sub-processors</strong> for customer tenant data; infrastructure processing is governed by Atlassian&rsquo;s platform terms and your Data Processing Addendum with Atlassian.
+      </p>
+
+      <h2>4. Support Communications &amp; Marketplace Billing</h2>
+      <p>
+        If you voluntarily open a ticket in our <a href="https://github.com/meridianforge-labs/meridianforge-labs.github.io/issues">Support Portal</a> or contact us via Atlassian Marketplace support channels, we retain your correspondence solely to resolve your support request.
+        Subscription billing, invoicing, and tax details are processed directly by Atlassian through the Atlassian Marketplace; MeridianForge receives only aggregated entitlement and license status metadata provided by Atlassian.
+      </p>
+
+      <h2>5. Documentation Portal &amp; Calculators</h2>
+      <p>
+        This static portal (including the CapEx Savings Estimator and EU CRA Article 14 Deadline Calculator) executes 100% client-side in your browser.
+        Calculator inputs are never transmitted to any server. Only your optional light/dark theme preference is saved in browser <code>localStorage</code>.
+      </p>
+
+      <h2>6. GDPR Rights &amp; Data Deletion</h2>
+      <p>
+        Because all App data resides within your Atlassian Cloud site, your Atlassian Site Administrator exercises direct control over access, export, and deletion.
+        Uninstalling an App triggers Atlassian&rsquo;s automated Forge Storage cleanup lifecycle. For GDPR Art. 15&ndash;22 inquiries regarding support tickets or App metadata, contact us via the <a href="https://github.com/meridianforge-labs/meridianforge-labs.github.io/issues">MeridianForge Support Portal</a>.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>MeridianForge Labs</strong> &mdash; Privacy Contact: <a href="https://github.com/meridianforge-labs/meridianforge-labs.github.io/issues">Support Portal</a>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Apps</a>
+        <a href="security.html">Trust Pack</a>
+        <a href="calculators.html">Calculators</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function syncLabel() {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      }
+      syncLabel();
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('mf-theme', next);
+        syncLabel();
+      });
+    })();
+  </script>
+</body>
+</html>

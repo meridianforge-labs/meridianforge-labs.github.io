@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeridianForge Labs — Zero-Egress Atlassian Forge Governance &amp; FinOps Suite</title>
+  <meta name="description" content="Runs on Atlassian zero-egress governance, R&amp;D capitalization, AI hygiene, and EU CRA compliance apps for Jira and Confluence Cloud." />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('mf-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">MF</span>
+        <span>MeridianForge Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="active">Apps</a>
+        <a href="security.html">Trust &amp; Security</a>
+        <a href="calculators.html">Free Calculators</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">Runs on Atlassian &bull; Zero External Egress</div>
+      <h1>Enterprise FinOps, AI Hygiene &amp; EU CRA Compliance Inside Atlassian Cloud</h1>
+      <p class="lead">
+        MeridianForge Labs builds native Atlassian Forge apps on Node.js 22 with zero external servers,
+        zero third-party data egress, and cryptographic SHA-256 audit chains—free for teams up to 10 users.
+      </p>
+      <div class="hero-actions">
+        <a href="calculators.html" class="btn btn-primary">Launch Free CapEx &amp; CRA Calculators</a>
+        <a href="security.html" class="btn btn-outline-light">Inspect InfoSec Trust Pack</a>
+      </div>
+      <div class="badge-row">
+        <span class="pill pill-dark">Runs on Atlassian Eligible</span>
+        <span class="pill pill-dark">0 External Network Calls</span>
+        <span class="pill pill-dark">SHA-256 Sealed Evidence Ledger</span>
+        <span class="pill pill-dark">Atlassian Data Residency Inherited</span>
+        <span class="pill pill-dark">Free &le; 10 Users</span>
+      </div>
+      <div style="margin-top: 2rem; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 20px 50px rgba(0,0,0,0.45);">
+        <img src="assets/meridianforge-banner.jpg" alt="MeridianForge Zero-Egress Atlassian Forge Suite Overview" style="width: 100%; height: auto; display: block;" />
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>The MeridianForge Suite</h2>
+          <p>Three focused governance apps engineered to solve CFO, CISO, and Atlassian Admin mandates without exporting a single byte outside your Atlassian Cloud tenant.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card card-hover">
+            <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.75rem;">
+              <img src="assets/capledger-icon.jpg" alt="CapLedger icon" width="48" height="48" style="border-radius: 10px; display: block;" />
+              <span class="pill pill-primary">Jira Cloud &bull; FinOps</span>
+            </div>
+            <h3>CapLedger</h3>
+            <p>
+              Automated <strong>FASB ASU 2025-06 &amp; ASC 350-40</strong> software R&amp;D capitalization ledger inside Jira.
+              Classifies epics and issues, enforces split-allocation rules, and seals monthly close snapshots into an immutable SHA-256 chain.
+            </p>
+            <ul class="feature-list">
+              <li>ASU 2025-06 deterministic milestone &amp; stage classification</li>
+              <li>Tamper-evident monthly close snapshots (CSV &amp; JSON evidence export)</li>
+              <li>75–85% lower TCO than external engineering analytics platforms</li>
+            </ul>
+            <div class="card-footer">
+              <span class="pill pill-success">Free &le; 10 seats</span>
+              <a href="calculators.html#capex-calc">Estimate CapEx Lift &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card card-hover">
+            <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.75rem;">
+              <img src="assets/rovohygiene-icon.jpg" alt="RovoHygiene icon" width="48" height="48" style="border-radius: 10px; display: block;" />
+              <span class="pill pill-primary">Confluence Cloud &bull; AI Governance</span>
+            </div>
+            <h3>RovoHygiene</h3>
+            <p>
+              Pre-flight AI readiness and permission-drift guardrails for <strong>Atlassian Rovo</strong>.
+              Detects stale Confluence pages, orphaned spaces, duplicate runbooks, and overly permissive shares before AI agents surface them.
+            </p>
+            <ul class="feature-list">
+              <li>Stale-content decay scoring &amp; owner verification workflows</li>
+              <li>Broad-access &amp; sensitive-label permission hygiene audits</li>
+              <li>Improves Rovo search precision without external LLM proxies</li>
+            </ul>
+            <div class="card-footer">
+              <span class="pill pill-success">Free &le; 10 seats</span>
+              <a href="security.html">Zero-Egress Guarantee &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card card-hover">
+            <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.75rem;">
+              <img src="assets/craclock-icon.jpg" alt="CRA-Clock icon" width="48" height="48" style="border-radius: 10px; display: block;" />
+              <span class="pill pill-primary">Jira Cloud &bull; Regulatory</span>
+            </div>
+            <h3>CRA-Clock</h3>
+            <p>
+              <strong>EU Cyber Resilience Act (Regulation 2024/2847) Article 14</strong> vulnerability &amp; severe incident SLA tracker inside Jira.
+              Tracks mandatory 24-hour early warnings, 72-hour notifications, and 14-day/1-month final reports in UTC.
+            </p>
+            <ul class="feature-list">
+              <li>Automated UTC countdowns (24h, 72h, 14d / 1m) on security issues</li>
+              <li>CSIRT/ENISA notification readiness checklists &amp; SHA-256 audit seals</li>
+              <li>Zero external vulnerability telemetry leakage</li>
+            </ul>
+            <div class="card-footer">
+              <span class="pill pill-success">Free &le; 10 seats</span>
+              <a href="calculators.html#cra-calc">Run CRA Deadline Tool &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built to Pass Enterprise InfoSec on Day One</h2>
+          <p>Traditional SaaS add-ons mirror your Jira issues onto vendor-managed AWS/GCP servers. MeridianForge runs 100% inside Atlassian&rsquo;s isolated Forge runtime.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Zero External Egress Architecture</h3>
+            <p>
+              Every app manifest omits <code>permissions.external</code> entirely and is verified on every commit by an automated compliance gate.
+              Data never leaves Atlassian&rsquo;s boundary—eliminating vendor sub-processor reviews and custom DPAs.
+            </p>
+            <div><a href="security.html">Read the Full Trust &amp; Security Pack &rarr;</a></div>
+          </div>
+          <div class="card">
+            <h3>Cryptographic SHA-256 Evidence Chains</h3>
+            <p>
+              Both <code>CapLedger</code> and <code>CRA-Clock</code> seal snapshots using canonical JSON serialization and chained SHA-256 hashes
+              (<code>GENESIS &rarr; payloadHash &rarr; chainHash</code>), enabling auditors to detect any post-close alteration.
+            </p>
+            <div><a href="security.html#audit-chain">Inspect Evidence Chain Spec &rarr;</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>MeridianForge Labs</strong> &mdash; Zero-Egress Atlassian Forge Apps.<br />
+        <span>Support &amp; Security: <a href="https://github.com/meridianforge-labs/meridianforge-labs.github.io/issues">MeridianForge Support Portal</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="security.html">Trust Pack</a>
+        <a href="calculators.html">Calculators</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function syncLabel() {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      }
+      syncLabel();
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('mf-theme', next);
+        syncLabel();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free CapEx &amp; EU CRA Article 14 Calculators — MeridianForge Labs</title>
+  <meta name="description" content="Free interactive FASB ASU 2025-06 / ASC 350-40 Software CapEx Savings Estimator and EU Cyber Resilience Act (CRA) Article 14 UTC Deadline Calculator." />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('mf-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">MF</span>
+        <span>MeridianForge Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Apps</a>
+        <a href="security.html">Trust &amp; Security</a>
+        <a href="calculators.html" class="active">Free Calculators</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero hero-compact">
+    <div class="container">
+      <div class="hero-eyebrow">100% Client-Side &bull; Zero Data Sent</div>
+      <h1>Free FinOps &amp; Regulatory Calculators</h1>
+      <p class="lead">
+        Model your <strong>FASB ASU 2025-06 / ASC 350-40</strong> software capitalization EBITDA lift and compute exact
+        <strong>EU CRA Article 14</strong> UTC reporting deadlines instantly in your browser.
+      </p>
+      <div class="hero-actions">
+        <a href="#capex-calc" class="btn btn-primary">Software CapEx Estimator</a>
+        <a href="#cra-calc" class="btn btn-outline-light">EU CRA Deadline Calculator</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- CALCULATOR 1: FASB ASU 2025-06 / ASC 350-40 -->
+    <section class="section" id="capex-calc">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill pill-primary">CapLedger &bull; CFO &amp; FinOps Tool</span>
+          <h2>1. FASB ASU 2025-06 / ASC 350-40 Software CapEx Savings Estimator</h2>
+          <p>Estimate capitalizable R&amp;D asset value, Year-1 EBITDA impact, and annual tooling savings compared to external engineering analytics platforms.</p>
+        </div>
+
+        <div class="calc-shell">
+          <div class="calc-grid">
+            <div>
+              <div class="form-group">
+                <label for="engCount">Engineering &amp; Product Team Size (Jira Seats)</label>
+                <input type="number" id="engCount" class="form-control" min="1" max="10000" value="50" />
+                <span class="form-hint">Developers, QA, DevOps, and Product Managers contributing to capitalized software.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="avgSalary">Average Fully-Loaded Annual Compensation (USD)</label>
+                <input type="number" id="avgSalary" class="form-control" min="30000" max="600000" step="5000" value="185000" />
+                <span class="form-hint">Base salary + payroll taxes, benefits, and direct overhead (typically $150k&ndash;$220k US).</span>
+              </div>
+
+              <div class="form-group">
+                <label for="capPct">Capitalizable Feature Dev vs. Maintenance (%): <strong id="capPctLabel">45%</strong></label>
+                <input type="range" id="capPct" class="form-control" min="5" max="85" step="1" value="45" style="padding:0.35rem 0;" />
+                <span class="form-hint">Share of effort on new features, enhancements, and ASU 2025-06 eligible development (vs. bug fixes/ops).</span>
+              </div>
+
+              <div class="form-group">
+                <label for="amortYears">Amortization Useful Life (Years)</label>
+                <select id="amortYears" class="form-control">
+                  <option value="3" selected>3 Years (36 Months — Typical SaaS)</option>
+                  <option value="5">5 Years (60 Months — Core Platform)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="competitorRate">Benchmark External Tool Cost ($ / Engineer / Month)</label>
+                <input type="number" id="competitorRate" class="form-control" min="0" max="200" step="5" value="48" />
+                <span class="form-hint">Typical external engineering intelligence / capitalization SaaS (e.g., Jellyfish ~$40&ndash;$65/dev/mo).</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="kpi-grid">
+                <div class="kpi-box">
+                  <div class="kpi-label">Annual R&amp;D Payroll</div>
+                  <div class="kpi-value" id="outTotalPayroll">$9,250,000</div>
+                  <div class="kpi-sub" id="outPayrollSub">50 seats &times; $185,000</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label">Capitalizable Asset Value</div>
+                  <div class="kpi-value" id="outCapexValue" style="color:var(--primary);">$4,162,500</div>
+                  <div class="kpi-sub" id="outCapexSub">45% capitalized R&amp;D</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label">Est. Year-1 EBITDA Lift</div>
+                  <div class="kpi-value" id="outEbitdaLift" style="color:var(--success);">$3,468,750</div>
+                  <div class="kpi-sub" id="outEbitdaSub">Net of mid-year Yr-1 amort.</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label">Audit Prep Saved / Year</div>
+                  <div class="kpi-value" id="outAuditHours">180 hrs</div>
+                  <div class="kpi-sub">Automated Jira SHA-256 close</div>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Software Cost Comparison</th>
+                      <th>Annual Cost</th>
+                      <th>Data Egress</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>External SaaS Platform (e.g., Jellyfish benchmark)</td>
+                      <td id="outCompetitorAnnual">$28,800 / yr</td>
+                      <td><span class="pill pill-warning">External Cloud Sync</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>CapLedger by MeridianForge (Annual)</strong></td>
+                      <td id="outCapLedgerAnnual"><strong>$1,500 / yr</strong></td>
+                      <td><span class="pill pill-success">0% (Runs on Atlassian)</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Net Annual Tooling Savings</strong></td>
+                      <td colspan="2"><strong id="outToolSavings" style="color:var(--success);">$27,300 / yr (95% lower TCO)</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="form-hint" style="margin-top:0.85rem;">
+                Methodology: Year-1 EBITDA lift assumes evenly paced monthly capitalization across the year with straight-line amortization (approx. 0.5 &divide; useful life in Year 1). Illustrative estimate only; not accounting advice (<a href="terms.html">Terms</a>).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULATOR 2: EU CRA ARTICLE 14 -->
+    <section class="section section-alt" id="cra-calc">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill pill-primary">CRA-Clock &bull; CISO &amp; Product Security Tool</span>
+          <h2>2. EU Cyber Resilience Act (CRA) Article 14 Deadline Calculator</h2>
+          <p>Compute mandatory ENISA &amp; CSIRT notification timestamps in UTC with a live countdown for Regulation (EU) 2024/2847 Article 14 obligations.</p>
+        </div>
+
+        <div class="calc-shell">
+          <div class="calc-grid">
+            <div>
+              <div class="form-group">
+                <label for="craIncidentType">Article 14 Reportable Event Type</label>
+                <select id="craIncidentType" class="form-control">
+                  <option value="vulnerability">Actively Exploited Vulnerability — Art. 14(1)–(3)</option>
+                  <option value="incident">Severe Security Incident — Art. 14(4)–(5)</option>
+                </select>
+                <span class="form-hint">Determines whether the Final Report deadline is 14 days post-remediation or 1 month post-72h notification.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="craAwarenessUtc">Manufacturer Awareness Date &amp; Time (UTC)</label>
+                <input type="datetime-local" id="craAwarenessUtc" class="form-control" step="60" />
+                <span class="form-hint">Enter timestamp in <strong>UTC</strong> when your team became aware of active exploitation or severe incident.</span>
+              </div>
+
+              <div class="form-group" id="remediationGroup">
+                <label for="craRemediationUtc">Corrective / Mitigating Measure Available (UTC, Optional)</label>
+                <input type="datetime-local" id="craRemediationUtc" class="form-control" step="60" />
+                <span class="form-hint">Per Art. 14(3)(c), the 14-day final report clock starts when a corrective or mitigating measure becomes available. Leave blank to preview baseline from awareness.</span>
+              </div>
+
+              <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.5rem;">
+                <button type="button" class="btn btn-secondary" id="btnNowUtc">Set Awareness = Now (UTC)</button>
+                <button type="button" class="btn btn-secondary" id="btnSim20h">Simulate 20h Ago</button>
+                <button type="button" class="btn btn-primary" id="btnCopyBrief">Copy UTC Timeline Brief</button>
+              </div>
+              <span class="form-hint" id="copyStatus" aria-live="polite" style="margin-top:0.5rem;"></span>
+            </div>
+
+            <div>
+              <div id="craDeadlinesContainer"></div>
+              <p class="form-hint" style="margin-top:0.75rem;">
+                Reference: Regulation (EU) 2024/2847 Art. 14(3) &amp; Art. 14(5). Operational tracking utility only; consult legal counsel for regulatory determinations (<a href="terms.html">Terms</a>).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>MeridianForge Labs</strong> &mdash; Zero-Egress Atlassian Forge Apps.<br />
+        <span>Support Portal: <a href="https://github.com/meridianforge-labs/meridianforge-labs.github.io/issues">GitHub Support Tracker</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Apps</a>
+        <a href="security.html">Trust Pack</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Theme toggle
+      var btn = document.getElementById('themeToggle');
+      function syncLabel() {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      }
+      syncLabel();
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('mf-theme', next);
+        syncLabel();
+      });
+
+      // --- Calculator 1: CapEx Estimator ---
+      function fmtUsd(n) {
+        return '$' + Math.round(n).toLocaleString('en-US');
+      }
+
+      // Matches marketplace/LISTINGS_AND_PRICING.md CapLedger annual schedule
+      function estimateCapLedgerAnnual(seats) {
+        if (seats <= 10) return 0;
+        if (seats <= 25) return 750;
+        if (seats <= 50) return 1500;
+        if (seats <= 100) return 2750;
+        if (seats <= 250) return 5500;
+        if (seats <= 500) return 9500;
+        if (seats <= 1000) return 16000;
+        if (seats <= 2000) return 26000;
+        return 26000 + Math.ceil((seats - 2000) * 10);
+      }
+
+      var engCountEl = document.getElementById('engCount');
+      var avgSalaryEl = document.getElementById('avgSalary');
+      var capPctEl = document.getElementById('capPct');
+      var amortYearsEl = document.getElementById('amortYears');
+      var competitorRateEl = document.getElementById('competitorRate');
+
+      function updateCapex() {
+        var seats = Math.max(1, Number(engCountEl.value) || 1);
+        var salary = Math.max(0, Number(avgSalaryEl.value) || 0);
+        var pct = Math.min(100, Math.max(0, Number(capPctEl.value) || 0));
+        var years = Math.max(1, Number(amortYearsEl.value) || 3);
+        var compMonthly = Math.max(0, Number(competitorRateEl.value) || 0);
+
+        document.getElementById('capPctLabel').textContent = pct + '%';
+
+        var totalPayroll = seats * salary;
+        var capex = totalPayroll * (pct / 100);
+        // Even monthly capitalization throughout Year 1 -> average 0.5 year amortization in Year 1
+        var year1Amort = capex * (0.5 / years);
+        var ebitdaLift = Math.max(0, capex - year1Amort);
+        var auditHours = Math.round(40 + seats * 2.8);
+
+        var compAnnual = seats * compMonthly * 12;
+        var capLedgerAnnual = estimateCapLedgerAnnual(seats);
+        var savings = Math.max(0, compAnnual - capLedgerAnnual);
+        var pctSaved = compAnnual > 0 ? Math.round((savings / compAnnual) * 100) : 0;
+
+        document.getElementById('outTotalPayroll').textContent = fmtUsd(totalPayroll);
+        document.getElementById('outPayrollSub').textContent = seats.toLocaleString('en-US') + ' seats \u00d7 ' + fmtUsd(salary);
+        document.getElementById('outCapexValue').textContent = fmtUsd(capex);
+        document.getElementById('outCapexSub').textContent = pct + '% capitalized R&D';
+        document.getElementById('outEbitdaLift').textContent = fmtUsd(ebitdaLift);
+        document.getElementById('outEbitdaSub').textContent = 'Net of Yr-1 ' + years + 'yr amort. (' + fmtUsd(year1Amort) + ')';
+        document.getElementById('outAuditHours').textContent = auditHours.toLocaleString('en-US') + ' hrs';
+
+        document.getElementById('outCompetitorAnnual').textContent = fmtUsd(compAnnual) + ' / yr';
+        document.getElementById('outCapLedgerAnnual').innerHTML =
+          capLedgerAnnual === 0
+            ? '<strong>$0 / yr (Free &le; 10 seats)</strong>'
+            : '<strong>' + fmtUsd(capLedgerAnnual) + ' / yr</strong>';
+        document.getElementById('outToolSavings').textContent =
+          compAnnual > 0
+            ? fmtUsd(savings) + ' / yr (' + pctSaved + '% lower TCO)'
+            : '$0 / yr';
+      }
+
+      [engCountEl, avgSalaryEl, capPctEl, amortYearsEl, competitorRateEl].forEach(function (el) {
+        el.addEventListener('input', updateCapex);
+        el.addEventListener('change', updateCapex);
+      });
+      updateCapex();
+
+      // --- Calculator 2: EU CRA Article 14 Deadline Calculator ---
+      var incidentTypeEl = document.getElementById('craIncidentType');
+      var awarenessEl = document.getElementById('craAwarenessUtc');
+      var remediationEl = document.getElementById('craRemediationUtc');
+      var remediationGroupEl = document.getElementById('remediationGroup');
+      var containerEl = document.getElementById('craDeadlinesContainer');
+      var copyStatusEl = document.getElementById('copyStatus');
+
+      function toUtcInputValue(date) {
+        var pad = function (n) { return String(n).padStart(2, '0'); };
+        return date.getUTCFullYear() + '-' +
+          pad(date.getUTCMonth() + 1) + '-' +
+          pad(date.getUTCDate()) + 'T' +
+          pad(date.getUTCHours()) + ':' +
+          pad(date.getUTCMinutes());
+      }
+
+      function parseUtcInput(val) {
+        if (!val) return null;
+        var d = new Date(val + ':00Z');
+        return isNaN(d.getTime()) ? null : d;
+      }
+
+      function addHoursUtc(date, hours) {
+        return new Date(date.getTime() + hours * 3600 * 1000);
+      }
+
+      function addOneMonthUtc(date) {
+        var d = new Date(date.getTime());
+        var targetMonth = d.getUTCMonth() + 1;
+        var origDay = d.getUTCDate();
+        d.setUTCDate(1);
+        d.setUTCMonth(targetMonth);
+        var maxDays = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+        d.setUTCDate(Math.min(origDay, maxDays));
+        return d;
+      }
+
+      function fmtUtcHuman(date) {
+        return date.toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+      }
+
+      function fmtCountdown(msDiff) {
+        var overdue = msDiff < 0;
+        var abs = Math.abs(msDiff);
+        var totalSec = Math.floor(abs / 1000);
+        var days = Math.floor(totalSec / 86400);
+        var hours = Math.floor((totalSec % 86400) / 3600);
+        var mins = Math.floor((totalSec % 3600) / 60);
+        var secs = totalSec % 60;
+        var pad = function (n) { return String(n).padStart(2, '0'); };
+        var str = days + 'd ' + pad(hours) + 'h ' + pad(mins) + 'm ' + pad(secs) + 's';
+        return { overdue: overdue, text: overdue ? 'OVERDUE by ' + str : str + ' remaining', ms: msDiff };
+      }
+
+      function statusBadge(msDiff) {
+        if (msDiff < 0) return '<span class="pill pill-danger">OVERDUE</span>';
+        if (msDiff < 6 * 3600 * 1000) return '<span class="pill pill-danger">CRITICAL &lt; 6H</span>';
+        if (msDiff < 24 * 3600 * 1000) return '<span class="pill pill-warning">URGENT &lt; 24H</span>';
+        return '<span class="pill pill-success">ON TRACK</span>';
+      }
+
+      function getComputedDeadlines() {
+        var type = incidentTypeEl.value;
+        var aware = parseUtcInput(awarenessEl.value);
+        if (!aware) return [];
+
+        var earlyWarning = addHoursUtc(aware, 24);
+        var formal72h = addHoursUtc(aware, 72);
+        var finalDate;
+        var finalTitle;
+        var finalNote;
+
+        if (type === 'vulnerability') {
+          var rem = parseUtcInput(remediationEl.value);
+          var base = rem || aware;
+          finalDate = addHoursUtc(base, 14 * 24);
+          finalTitle = 'Final Report (14 Days) — Art. 14(3)(c)';
+          finalNote = rem
+            ? '14 days after corrective/mitigating measure availability'
+            : 'Provisional: 14 days from awareness (set remediation timestamp when patch is ready)';
+        } else {
+          finalDate = addOneMonthUtc(formal72h);
+          finalTitle = 'Final Report (1 Month) — Art. 14(5)(c)';
+          finalNote = '1 calendar month after the 72-hour severe incident notification';
+        }
+
+        return [
+          {
+            title: 'Early Warning (24 Hours) — ' + (type === 'vulnerability' ? 'Art. 14(3)(a)' : 'Art. 14(5)(a)'),
+            note: 'Notify designated CSIRT & ENISA single reporting platform without undue delay',
+            date: earlyWarning
+          },
+          {
+            title: (type === 'vulnerability' ? 'Vulnerability Notification (72 Hours) — Art. 14(3)(b)' : 'Incident Notification (72 Hours) — Art. 14(5)(b)'),
+            note: 'Initial severity assessment, indicators of compromise, and mitigation measures',
+            date: formal72h
+          },
+          {
+            title: finalTitle,
+            note: finalNote,
+            date: finalDate
+          }
+        ];
+      }
+
+      function renderDeadlines() {
+        var isVuln = incidentTypeEl.value === 'vulnerability';
+        remediationGroupEl.style.display = isVuln ? 'block' : 'none';
+
+        var items = getComputedDeadlines();
+        if (items.length === 0) {
+          containerEl.innerHTML = '<div class="callout">Enter a valid UTC awareness timestamp to compute statutory deadlines.</div>';
+          return;
+        }
+
+        var now = Date.now();
+        containerEl.innerHTML = items.map(function (item) {
+          var diff = item.date.getTime() - now;
+          var cd = fmtCountdown(diff);
+          var color = cd.overdue ? 'var(--danger)' : (diff < 6 * 3600 * 1000 ? 'var(--danger)' : 'var(--text)');
+          return (
+            '<div class="deadline-card">' +
+              '<div class="deadline-meta">' +
+                '<h4>' + item.title + ' ' + statusBadge(diff) + '</h4>' +
+                '<div class="deadline-utc">' + fmtUtcHuman(item.date) + '</div>' +
+                '<div class="form-hint">' + item.note + '</div>' +
+              '</div>' +
+              '<div class="countdown-box">' +
+                '<div class="countdown-timer" style="color:' + color + ';">' + cd.text + '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      // Default to 4 hours ago UTC so visitors immediately see live active timers
+      function setAwarenessOffsetHours(offsetHours) {
+        var d = new Date(Date.now() + offsetHours * 3600 * 1000);
+        awarenessEl.value = toUtcInputValue(d);
+        renderDeadlines();
+      }
+
+      setAwarenessOffsetHours(-4);
+
+      document.getElementById('btnNowUtc').addEventListener('click', function () {
+        setAwarenessOffsetHours(0);
+      });
+      document.getElementById('btnSim20h').addEventListener('click', function () {
+        setAwarenessOffsetHours(-20);
+      });
+
+      document.getElementById('btnCopyBrief').addEventListener('click', function () {
+        var items = getComputedDeadlines();
+        if (!items.length) return;
+        var lines = [
+          'EU CRA Article 14 SLA Timeline (' + (incidentTypeEl.value === 'vulnerability' ? 'Actively Exploited Vulnerability' : 'Severe Security Incident') + ')',
+          'Awareness UTC: ' + awarenessEl.value.replace('T', ' ') + ':00 UTC',
+          ''
+        ];
+        items.forEach(function (it) {
+          lines.push('- ' + it.title + ': ' + fmtUtcHuman(it.date));
+        });
+        var text = lines.join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            copyStatusEl.textContent = 'Copied UTC timeline brief to clipboard.';
+          });
+        } else {
+          copyStatusEl.textContent = text;
+        }
+      });
+
+      [incidentTypeEl, awarenessEl, remediationEl].forEach(function (el) {
+        el.addEventListener('input', renderDeadlines);
+        el.addEventListener('change', renderDeadlines);
+      });
+
+      setInterval(renderDeadlines, 1000);
+    })();
+  </script>
+</body>
+</html>
